@@ -46,7 +46,9 @@ function boot() {
 const friendly = e => {
   const c = e?.code || '';
   if (/permission-denied/.test(c)) return 'Firebase refused the save. Check the security rules (step 6 of the guide).';
-  if (/invalid-credential|wrong-password|user-not-found/.test(c)) return 'Email or password is wrong.';
+  if (/invalid-credential|wrong-password|user-not-found/.test(c)) return 'Email or password is wrong. First time here? Tap “Create my account” instead.';
+  if (/missing-password/.test(c)) return 'Type a password first (at least 6 characters).';
+  if (/invalid-email|missing-email/.test(c)) return 'Type your email address first.';
   if (/email-already-in-use/.test(c)) return 'That email already has an account. Sign in instead.';
   if (/weak-password/.test(c)) return 'Password needs at least 6 characters.';
   if (/network-request-failed/.test(c)) return 'No internet. Sign in needs a connection the first time.';
@@ -76,9 +78,10 @@ function vSetup() {
 function vAuth() {
   return gate(`<p>Sign in with the same account on your iPhone and your Mac, and they stay in sync.</p>
   <label>Email<input id="a-email" type="email" autocomplete="username" required></label>
-  <label>Password<input id="a-pass" type="password" autocomplete="current-password" required minlength="6" data-keep="no"></label>
+  <label>Password<input id="a-pass" type="password" autocomplete="current-password" required minlength="6"></label>
   <button class="pri" data-act="sign-in" type="submit">Sign in</button>
   <button data-act="sign-up" type="button">Create my account (first time only)</button>
+  <p style="font-size:13px">First time? Type your email and a new password above, then tap “Create my account”.</p>
   <button class="ghost" data-act="reset" type="button">Forgot password</button>`);
 }
 
