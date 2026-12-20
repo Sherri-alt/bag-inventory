@@ -1,6 +1,6 @@
 {
-  "name": "Bag Inventory",
-  "short_name": "Bags",
+  "name": "Inventory Recorder",
+  "short_name": "Inventory",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

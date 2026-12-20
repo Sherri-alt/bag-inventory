@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bag Inventory</title>
+<title>Inventory Recorder</title>
 <meta name="theme-color" content="#1c1512">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Bags">
+<meta name="apple-mobile-web-app-title" content="Inventory">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -58,6 +58,16 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-conten
 nav button{flex:1 1 0;max-width:200px;border:0;background:transparent;color:#bfae95;display:grid;place-items:center;gap:2px;padding:6px 0;font-size:12px;font-weight:500}
 nav button svg{width:24px;height:24px}
 nav button[aria-current=true]{color:var(--gold2)}
+nav button[disabled]{opacity:.35;cursor:default}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;font-size:13px;color:#bfae95;letter-spacing:.02em}
+.switch{all:unset;cursor:pointer;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;min-height:44px}
+.switch span{font-size:13px;font-weight:600;color:var(--gold2);border:1px solid rgba(217,189,136,.45);border-radius:99px;padding:3px 10px}
+.switch:focus-visible{outline:2px solid var(--gold2);outline-offset:4px;border-radius:8px}
+.box.inv{min-height:96px}.box.inv .name{font:600 30px/1.05 Cormorant,Georgia,serif;overflow-wrap:anywhere}
+.form.two{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:640px){.form.two{grid-template-columns:minmax(0,1fr)}}
+h3.sub{font:600 24px Cormorant,Georgia,serif;margin:28px 0 12px}
+.panel.slim{padding:10px 10px 10px 16px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:end;gap:10px}
 
 main{padding:26px 0 40px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}
@@ -114,7 +124,7 @@ a.lnk{color:var(--goldink);font-weight:600;cursor:pointer;text-decoration:none}
 </style>
 </head>
 <body>
-<div id="root"><div class="gate"><div class="card"><img src="icon-180.png" alt=""><h1>Bag <em>Inventory</em></h1><p>Opening…</p></div></div></div>
+<div id="root"><div class="gate"><div class="card"><img src="icon-180.png" alt=""><h1>Inventory <em>Recorder</em></h1><p>Opening…</p></div></div></div>
 <datalist id="dl-codes"></datalist><datalist id="dl-colors"></datalist>
 <script type="module" src="app.js"></script>
 </body>
