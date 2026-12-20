@@ -101,7 +101,7 @@ function vAuth() {
   <label>Email<input id="a-email" type="email" autocomplete="username" required></label>
   <label>Password<input id="a-pass" type="password" autocomplete="current-password" required minlength="6"></label>
   <button class="pri" data-act="sign-in" type="submit">Sign in</button>
-  <button data-act="sign-up" type="button">Create my account (first time only)</button>
+  <button data-act="sign-up" type="button">Create my account</button>
   <p style="font-size:13px">First time? Type your email and a new password above, then tap “Create my account”.</p>
   <button class="ghost" data-act="reset" type="button">Forgot password</button>`);
 }
@@ -124,7 +124,8 @@ function vApp() {
     `<button data-tab="${k}" aria-current="${(inv ? ui.tab : 'home') === k}" ${!inv && k !== 'home' ? 'disabled' : ''}>${icons[k]}${l}</button>`).join('')}</nav>`;
   if (!inv) {
     const [cls, txt] = syncState(invMeta);
-    return `<header><div class="wrap"><div class="top"><h1>Inventory <em>Recorder</em></h1><span class="sync ${cls}"><i></i>${txt}</span></div></div></header>
+    return `<header class="hero"><div class="wrap"><div class="brand"><span><b>+</b> ${plural(INV.length, 'inventory').replace('ys', 'ies')}</span><span class="sync ${cls}"><i></i>${txt}</span></div>
+    <div class="top" style="display:block"><div class="kicker">Your collection</div><h1>Inventory<br><em>Recorder <i>→</i></em></h1><p class="lede">Every box, code and color — on your iPhone and Mac, even offline.</p></div></div></header>
     <main><div class="wrap">${errBox}${vHome()}</div></main>${nav}`;
   }
   const it = items();
@@ -133,17 +134,17 @@ function vApp() {
   $('#dl-codes').innerHTML = S.types.map(t => `<option value="${esc(t.code)}">${esc(t.name || '')}</option>`).join('');
   $('#dl-colors').innerHTML = [...new Set(it.map(i => i.color))].sort().map(c => `<option value="${esc(c)}">`).join('');
   const body = ui.tab === 'codes' ? vCodes() : ui.tab === 'find' ? vFind() : (ui.box && box(ui.box) ? vBox(box(ui.box)) : vBoxes());
-  return `<header><div class="wrap"><div class="brand"><span>Inventory Recorder</span><span class="sync ${cls}"><i></i>${txt}</span></div>
-    <div class="top"><button class="switch" data-tab="home" aria-label="Switch inventory"><h1>${esc(inv.name)}</h1><span>Switch ▾</span></button></div>
+  return `<header><div class="wrap"><div class="brand"><span><b>+</b> Inventory Recorder</span><span class="sync ${cls}"><i></i>${txt}</span></div>
+    <div class="top"><button class="switch" data-tab="home" aria-label="Switch inventory"><h1>${esc(inv.name)}</h1><span>Switch ↓</span></button></div>
     <div class="stats">${stats.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div></header>
     <main><div class="wrap">${errBox}${body}</div></main>${nav}`;
 }
 
 function vHome() {
   const list = invSorted();
-  const cards = list.map(i => `<button class="box inv" data-inv="${esc(i.id)}"><span class="name">${esc(i.name)}</span><span class="meta">Open ›</span></button>`).join('');
+  const cards = list.map(i => `<button class="box inv" data-inv="${esc(i.id)}"><span class="name">${esc(i.name)}</span><span class="meta">Open →</span></button>`).join('');
   const loading = !list.length && (invMeta.fromCache || migrating);
-  return `<div class="bar"><h2>Your inventories</h2></div>
+  return `<div class="bar"><h2>Inventories</h2></div>
   ${loading ? '<div class="empty">Loading your inventories…</div>' : `<div class="grid">${cards}</div>`}
   <form class="panel" id="inv-form" style="margin-top:20px"><div class="form two">
     <label>New inventory<input id="i-name" required autocomplete="off" placeholder="e.g. Clothes, Kitchen, Shoes"></label>
